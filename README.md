@@ -1,2 +1,0 @@
-# enterprise-idp
-enterprise-idp
