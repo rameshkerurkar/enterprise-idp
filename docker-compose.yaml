@@ -1,0 +1,195 @@
+version: "3.9"
+
+name: enterprise-idp
+
+networks:
+  idp-network:
+    external: true
+
+volumes:
+  postgres-data:
+    external: true
+
+  jenkins-data:
+    external: true
+
+  nexus-data:
+    external: true
+
+  sonarqube-data:
+    external: true
+
+  sonarqube-logs:
+    external: true
+
+  sonarqube-extensions:
+    external: true
+
+  prometheus-data:
+    external: true
+
+  grafana-data:
+    external: true
+
+services:
+
+##############################################
+# PostgreSQL
+##############################################
+
+  postgres:
+    image: postgres:16
+    container_name: postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: backstage
+      POSTGRES_USER: backstage
+      POSTGRES_PASSWORD: backstage123
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+    networks:
+      - idp-network
+
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U backstage"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+##############################################
+# Jenkins
+##############################################
+
+  jenkins:
+    image: jenkins/jenkins:lts-jdk21
+
+    container_name: jenkins
+
+    restart: unless-stopped
+
+    privileged: true
+
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+
+    #environment:
+    #  JAVA_OPTS: "-Djenkins.install.runSetupWizard=false"
+
+    volumes:
+      - jenkins-data:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+
+    networks:
+      - idp-network
+
+##############################################
+# Nexus OSS
+##############################################
+
+  nexus:
+    image: sonatype/nexus3:latest
+
+    container_name: nexus
+
+    restart: unless-stopped
+
+    ports:
+      - "8081:8081"
+
+    volumes:
+      - nexus-data:/nexus-data
+
+    networks:
+      - idp-network
+
+##############################################
+# SonarQube
+##############################################
+
+  sonarqube:
+
+    image: sonarqube:lts-community
+
+    container_name: sonarqube
+
+    restart: unless-stopped
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    ports:
+      - "9000:9000"
+
+    environment:
+      SONAR_JDBC_URL: jdbc:postgresql://postgres:5432/backstage
+      SONAR_JDBC_USERNAME: backstage
+      SONAR_JDBC_PASSWORD: backstage123
+
+    volumes:
+      - sonarqube-data:/opt/sonarqube/data
+      - sonarqube-extensions:/opt/sonarqube/extensions
+      - sonarqube-logs:/opt/sonarqube/logs
+
+    networks:
+      - idp-network
+
+##############################################
+# Prometheus
+##############################################
+
+  prometheus:
+
+    image: prom/prometheus:latest
+
+    container_name: prometheus
+
+    restart: unless-stopped
+
+    ports:
+      - "9090:9090"
+
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+
+    networks:
+      - idp-network
+
+##############################################
+# Grafana
+##############################################
+
+  grafana:
+
+    image: grafana/grafana:latest
+
+    container_name: grafana
+
+    restart: unless-stopped
+
+    ports:
+      - "3001:3000"
+
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin123
+
+    volumes:
+      - grafana-data:/var/lib/grafana
+
+    depends_on:
+      - prometheus
+
+    networks:
+      - idp-network
