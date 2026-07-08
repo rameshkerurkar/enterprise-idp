@@ -1,4 +1,17 @@
 apiVersion: backstage.io/v1alpha1
+kind: User
+
+metadata:
+  name: ramesh
+
+spec:
+  profile:
+    displayName: Ramesh Kerurkar
+    email: ramesh.kerurkar@gmail.com
+
+  memberOf:
+    - malomatia-team
+    
 kind: Component
 
 metadata:
