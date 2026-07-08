@@ -3,8 +3,9 @@ kind: Component
 
 metadata:
   name: enterprise-idp
-  title: Enterprise Internal Developer Platform
-  description: Enterprise Internal Developer Platform built using Backstage
+  title: Enterprise IDP
+  description: Enterprise Internal Developer Platform
+
   annotations:
     github.com/project-slug: rameshkerurkar/enterprise-idp
 
