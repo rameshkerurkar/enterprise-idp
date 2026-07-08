@@ -111,7 +111,7 @@ catalog:
     github:
       provider:
         organization: rameshkerurkar
-        catalogPath: /catalog-info.yaml
+        catalogPath: /backstage/catalog-info.yaml
         schedule:
           frequency: PT30M
           timeout: PT3M
