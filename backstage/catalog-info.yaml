@@ -21,6 +21,7 @@ metadata:
 
   annotations:
     github.com/project-slug: rameshkerurkar/enterprise-idp
+    jenkins.io/job-full-name: pipeline test
 
 spec:
   type: service
