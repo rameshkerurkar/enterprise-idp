@@ -135,6 +135,11 @@ catalog:
         - Group
 
   locations:
+    - type: url
+      target: https://github.com/rameshkerurkar/enterprise-idp/blob/main/backstage/catalog-info.yaml
+
+    - type: url
+      target: https://github.com/rameshkerurkar/enterprise-idp/blob/main/backstage/users.yaml
     # Example entities
     - type: file
       target: ../../examples/entities.yaml
