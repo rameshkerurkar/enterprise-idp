@@ -1,13 +1,14 @@
 apiVersion: backstage.io/v1alpha1
 kind: Component
+
 metadata:
-  name: backstage-idp
-  description: An example of a Backstage application.
-  # Example for optional annotations
-  # annotations:
-  #   github.com/project-slug: backstage/backstage
-  #   backstage.io/techdocs-ref: dir:.
+  name: enterprise-idp
+  title: Enterprise Internal Developer Platform
+  description: Enterprise Internal Developer Platform built using Backstage
+  annotations:
+    github.com/project-slug: rameshkerurkar/enterprise-idp
+
 spec:
-  type: website
-  owner: john@example.com
-  lifecycle: experimental
+  type: service
+  lifecycle: production
+  owner: user:development/guest
