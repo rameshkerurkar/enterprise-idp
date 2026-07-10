@@ -9,6 +9,7 @@ metadata:
   annotations:
     github.com/project-slug: rameshkerurkar/enterprise-idp
     jenkins.io/job-full-name: pipeline test
+    sonarqube.org/project-key: enterprise-idp
 
 spec:
   type: service
